@@ -1,0 +1,4 @@
+# uploaded posters must never execute as code
+<FilesMatch "\.(php|phtml|phar)$">
+  Require all denied
+</FilesMatch>
