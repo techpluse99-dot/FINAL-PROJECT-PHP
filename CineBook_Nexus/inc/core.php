@@ -155,18 +155,19 @@ function seed_demo(PDO $pdo): void
             ('Hall 1 - Premiere', 4, 6), ('Hall 2 - Dolby', 4, 6), ('Hall 3 - Studio', 3, 6)");
     }
 
-    // A small catalogue: 6 now showing + 2 coming soon
+    // Real popular films (6 now showing + 2 coming soon). Upload real posters in Admin → Movies.
     if ((int) $pdo->query('SELECT COUNT(*) FROM movies')->fetchColumn() === 0) {
         $u = fn(string $id) => "https://images.unsplash.com/$id?auto=format&fit=crop&w=700&q=80";
         $rows = [
-            ['Neon Horizon', 'In a rain-soaked megacity, a courier finds a message that could rewrite the city’s memory. A stylish sci-fi thriller about truth, loyalty and light.', 'Sci-Fi, Thriller', 128, 8.6, -20, '#7c3aed', '#0b1026', $u('photo-1485846234645-a62644f84728'), 1, 1, 'now_showing'],
-            ['The Last Lighthouse', 'A keeper and a stranded sailor share one stormy night that reveals a secret buried for fifty years.', 'Drama, Mystery', 112, 8.1, -35, '#1e3a8a', '#020617', $u('photo-1478720568477-152d9b164e26'), 1, 1, 'now_showing'],
-            ['Crimson Velocity', 'An ex-racer is pulled back for one last underground circuit where every lap has a price.', 'Action', 119, 7.7, -10, '#be123c', '#1e1b4b', $u('photo-1503376780353-7e6692767b70'), 1, 1, 'now_showing'],
-            ['Midnight Garden', 'A florist inherits a greenhouse where flowers bloom only after dark and grant strange wishes.', 'Fantasy, Romance', 105, 7.9, -14, '#a21caf', '#0f172a', $u('photo-1517604931442-7e0c8ed2963c'), 0, 1, 'now_showing'],
-            ['Paper Planets', 'Two siblings build a universe out of cardboard and discover it has been waiting for them.', 'Animation, Family', 96, 8.3, -7, '#0ea5e9', '#312e81', $u('photo-1536440136628-849c177e76a1'), 1, 0, 'now_showing'],
-            ['Orbit of Us', 'Two astronauts on a decade-long mission learn what home really means.', 'Sci-Fi, Romance', 126, 8.0, -2, '#6d28d9', '#022c22', $u('photo-1446776877081-d282a0f896e2'), 0, 1, 'now_showing'],
-            ['Shadow Protocol', 'A retired analyst is drawn back into a game of digital espionage.', 'Thriller, Action', 122, 0.0, 30, '#111827', '#7c3aed', $u('photo-1550684848-fac1c5b4e853'), 0, 0, 'coming_soon'],
-            ['Aurora Kingdom', 'An epic of rival kingdoms beneath the northern lights.', 'Fantasy, Adventure', 140, 0.0, 45, '#0d9488', '#312e81', $u('photo-1534447677768-be436bb09401'), 0, 0, 'coming_soon'],
+            // title, description, genre, duration, rating, days_offset, color1, color2, poster_url, featured, popular, status
+            ['Dune: Part Two', 'Paul Atreides unites with the Fremen and begins a personal journey toward becoming Muad\'Dib, while seeking revenge against the conspirators who destroyed his family.', 'Sci-Fi, Adventure', 166, 8.5, -40, '#0f766e', '#0b1026', $u('photo-1446776877081-d282a0f896e2'), 1, 1, 'now_showing'],
+            ['Oppenheimer', 'The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb during World War II.', 'Biography, Drama', 180, 8.3, -50, '#1e3a8a', '#020617', $u('photo-1478720568477-152d9b164e26'), 1, 1, 'now_showing'],
+            ['Deadpool & Wolverine', 'Deadpool is offered a place in the Marvel Cinematic Universe by the Time Variance Authority, but instead recruits a variant of Wolverine.', 'Action, Comedy', 128, 7.8, -25, '#be123c', '#1e1b4b', $u('photo-1503376780353-7e6692767b70'), 1, 1, 'now_showing'],
+            ['Wicked', 'Elphaba, a young woman with green skin, and Glinda, a popular young woman, become unlikely friends at university in the Land of Oz.', 'Musical, Fantasy', 160, 7.9, -15, '#a21caf', '#0f172a', $u('photo-1517604931442-7e0c8ed2963c'), 1, 1, 'now_showing'],
+            ['Gladiator II', 'Lucius, the son of Lucilla and Maximus, is forced into the Colosseum after his home is conquered by the emperors who now lead Rome.', 'Action, Drama', 148, 6.9, -10, '#7c3aed', '#0b1026', $u('photo-1485846234645-a62644f84728'), 0, 1, 'now_showing'],
+            ['The Substance', 'A fading celebrity decides to use a black-market drug that creates a younger, better version of herself — with unexpected side effects.', 'Horror, Drama', 141, 7.3, -5, '#111827', '#7c3aed', $u('photo-1536440136628-849c177e76a1'), 0, 1, 'now_showing'],
+            ['Superman', 'Clark Kent / Superman navigates a world that has changed while balancing his dual identity and facing new threats to Earth.', 'Action, Sci-Fi', 130, 0.0, 45, '#1e40af', '#0f172a', $u('photo-1534447677768-be436bb09401'), 0, 0, 'coming_soon'],
+            ['Avatar: Fire and Ash', 'Jake Sully and Neytiri face new challenges on Pandora as the conflict between humans and Na\'vi continues in James Cameron\'s next chapter.', 'Sci-Fi, Adventure', 190, 0.0, 60, '#0d9488', '#312e81', $u('photo-1550684848-fac1c5b4e853'), 0, 0, 'coming_soon'],
         ];
         $ins = $pdo->prepare('INSERT INTO movies (title, description, genre, duration, rating, release_date, poster_color1, poster_color2, poster_url, featured, popular, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)');
         foreach ($rows as $r) {
