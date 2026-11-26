@@ -5,6 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+
 // ---- Database settings (XAMPP defaults) ----
 const DB_HOST = 'localhost';
 const DB_NAME = 'cinebook';
